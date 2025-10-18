@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign up</title>
+</head>
+<body>
+    <h1 align="center">Sign up</h1>
+    <input type="text" id="txt1" placeholder="Username" style="margin-bottom: 5px;" required><br>
+    <input type="text" id="txt2" placeholder="Password" style="margin-bottom: 5px;" required><br>
+    <button onclick="signup()">Sign up</button>
+    <p><p><p><b>NB:</b> After signing up you are sending the information to the database</p></p></p>
+    <p><p><p><b>NB:</b> Please remember to enter your password and username</p></p></p>
+    
+    <script>
+        document.title = 'Sign up';
+
+        function signup() {
+            const username = document.getElementById('txt1').value;
+            const password = document.getElementById('txt2').value;
+
+            // Check if fields are empty and show an alert if they are
+            if (!username || !password) {
+                alert('Please enter both a username and a password.');
+                return; // Stop the function from executing further
+            }
+            
+            localStorage.setItem('username', username);
+            localStorage.setItem('password', password);
+
+            document.body.innerHTML = ''; // Clear the current page content
+            document.write('<h1 align="center">Log in</h1>');
+            document.write('<input type="text" id="txt3" placeholder="Username" style="margin-bottom: 5px;"><br>');
+            document.write('<input type="text" id="txt4" placeholder="Password" style="margin-bottom: 5px;"><br>');
+            document.write('<button onclick="attribute()">Log in</button>');
+        }
+
+        function attribute() {
+            const enteredUsername = document.getElementById('txt3').value;
+            const enteredPassword = document.getElementById('txt4').value;
+            
+            const storedUsername = localStorage.getItem('username');
+            const storedPassword = localStorage.getItem('password');
+
+            if (enteredUsername === storedUsername && enteredPassword === storedPassword) {
+                document.body.innerHTML = '<h1>You logged in successfully!</h1>';
+            } else {
+                document.body.innerHTML = 'Incorrect username or password.';
+            }
+        }
+    </script>
+</body>
+</html>
